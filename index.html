@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshAir Humidifiers | Breathe Better. Live Healthier.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c7da0;
+        }
+        
+        .logo span {
+            color: #4cb2db;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #2c7da0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+            background: linear-gradient(to right, #f9f9f9 50%, #e6f4f9 50%);
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .main-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s;
+        }
+        
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s, transform 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .thumbnail.active {
+            opacity: 1;
+            border-color: #2c7da0;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #2c7da0;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #128C7E;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #2c7da0;
+            margin-bottom: 50px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: #4cb2db;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2c7da0;
+        }
+        
+        /* Product Showcase */
+        .product-showcase {
+            padding: 80px 0;
+            background-color: #e6f4f9;
+        }
+        
+        .product-card {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            flex: 1;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-details {
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .product-details h3 {
+            font-size: 1.8rem;
+            color: #2c7da0;
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            color: #25D366;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .features {
+            margin-bottom: 30px;
+        }
+        
+        .features li {
+            margin-bottom: 10px;
+            list-style-type: none;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "✓";
+            color: #25D366;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .testimonial-card {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #2c7da0;
+        }
+        
+        .delivery-guarantee {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .delivery-guarantee i {
+            color: #25D366;
+            margin-right: 10px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(to right, #2c7da0, #4cb2db);
+            color: white;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta .btn {
+            background-color: white;
+            color: #2c7da0;
+            font-size: 1.1rem;
+            padding: 18px 40px;
+        }
+        
+        .cta .btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-option {
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s;
+        }
+        
+        .contact-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #2c7da0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #4cb2db;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #4cb2db;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #4cb2db;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #2c7da0;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ecf0f1;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .product-card {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .header-content {
+                justify-content: center;
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .image-gallery {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Fresh<span>Air</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Breathe Better. Live Healthier.</h1>
+                <p>Stylish, affordable humidifiers delivered to your door.</p>
+                <a href="https://wa.me/254100498105" class="btn">Order on WhatsApp</a>
+            </div>
+            <div class="hero-image">
+    <!-- Main Image -->
+    <img src="Flame Air Humidifier with Colorful LED Light - Perfect Summer Gift for Any Occasion!.jpg" 
+         alt="Modern humidifier" 
+         class="main-image" 
+         id="mainImage">
+
+    <!-- Image Gallery Thumbnails -->
+    <div class="image-gallery">
+        <img src="anti gravity humidifier.jpg" 
+             alt="Anti Gravity Humidifier" 
+             class="thumbnail active" 
+             data-image="anti gravity humidifier.jpg">
+
+        <img src="RgB.jpg" 
+             alt="Humidifier Black" 
+             class="thumbnail" 
+             data-image="RgB.jpg">
+
+        <img src="onion humidifier.avif" 
+             alt="Humidifier Wood" 
+             class="thumbnail" 
+             data-image="onion humidifier.avif">
+
+        <img src="Transform your room with glowing mist and flickering flames—soothing, stylish, and mesmerizing_.jpg" 
+             alt="Humidifier Modern" 
+             class="thumbnail" 
+             data-image="Transform your room with glowing mist and flickering flames—soothing, stylish, and mesmerizing_.jpg">
+
+        <img src="Color_Multicolor _nMaterial_ABS _nPower Supply_USB….jpg" 
+             alt="Humidifier Minimal" 
+             class="thumbnail" 
+             data-image="Color_Multicolor _nMaterial_ABS _nPower Supply_USB….jpg">
+    </div>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Humidifiers?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💧</div>
+                    <h3>Moisturizes Dry Air</h3>
+                    <p>Combat dry air in your home and relieve dry skin, sinus congestion, and respiratory issues.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👶</div>
+                    <h3>Safe for Kids & Families</h3>
+                    <p>Child-safe design with automatic shut-off and BPA-free materials for your peace of mind.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌸</div>
+                    <h3>Free Essential Oil</h3>
+                    <p>Each humidifier comes with a free essential oil to create a relaxing aromatherapy experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase">
+        <div class="container">
+            <h2 class="section-title">Our Best Seller</h2>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="anti gravity humidifier.jpg" alt="Cool Mist Humidifier">
+                </div>
+                <div class="product-details">
+                    <h3>Cool Mist Humidifier</h3>
+                    <div class="price">3,300 KES</div>
+                    <ul class="features">
+                        <li>Ultra-quiet operation for undisturbed sleep</li>
+                        <li>360° mist nozzle for optimal coverage</li>
+                        <li>Automatic shut-off when water is low</li>
+                        <li>16-hour continuous operation</li>
+                    </ul>
+                    <a href="https://wa.me/254100498105" class="btn">Buy Now on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"This humidifier keeps my baby's room fresh and comfortable. I've noticed she sleeps better and doesn't wake up with a stuffy nose anymore. The delivery was also very fast!"</p>
+                <p class="testimonial-author">Mary, Nairobi</p>
+            </div>
+            <div class="delivery-guarantee">
+                <p><i class="fas fa-truck"></i> Fast doorstep delivery across Kenya</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Breathe Better Air?</h2>
+            <p>Order your humidifier today and experience the difference in your home's air quality. We offer fast delivery across Kenya.</p>
+            <a href="https://wa.me/254100498105" class="btn">Order Now on WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-options">
+                <a href="https://wa.me/254100498105" class="contact-option">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>Chat on WhatsApp</div>
+                </a>
+                <a href="tel:+254100498105" class="contact-option">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>Call Us Now</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FreshAir</h3>
+                    <p>Stay Fresh, Stay Healthy with Our Humidifiers.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 FreshAir Humidifiers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Image gallery functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Update main image
+                    mainImage.src = this.getAttribute('data-image');
+                    
+                    // Update active thumbnail
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
